@@ -202,6 +202,12 @@
     size: A4;
     margin: 10mm 12mm;
   }
+  /* Siempre en claro al imprimir, aunque el sitio esté en modo oscuro
+     (si no, Chrome pinta los márgenes de la hoja en negro) */
+  html,
+  html.dark {
+    color-scheme: light !important;
+  }
   html,
   body {
     background: #fff !important;

@@ -27,7 +27,6 @@ export default function SiteShell({ lang, children }: { lang: Lang; children: Re
     name: personalInfo.fullName,
     jobTitle: personalInfo.title[lang],
     url: personalInfo.siteUrl,
-    email: `mailto:${personalInfo.email}`,
     address: { '@type': 'PostalAddress', addressLocality: 'Lima', addressCountry: 'PE' },
     alumniOf: { '@type': 'EducationalOrganization', name: 'Tecsup' },
     sameAs: [personalInfo.github, personalInfo.linkedin],

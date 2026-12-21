@@ -32,7 +32,6 @@ export default function CvView({ lang }: { lang: Lang }) {
 
   const contacts = [
     { label: personalInfo.location[lang] },
-    { label: personalInfo.email, href: `mailto:${personalInfo.email}` },
     { label: stripProtocol(personalInfo.linkedin).replace('linkedin.com/in/', 'in/'), href: personalInfo.linkedin },
     { label: stripProtocol(personalInfo.github), href: personalInfo.github },
     { label: stripProtocol(personalInfo.siteUrl), href: personalInfo.siteUrl },
@@ -53,7 +52,7 @@ export default function CvView({ lang }: { lang: Lang }) {
       </div>
 
       {/* Hoja del CV */}
-      <article className="cv-sheet mx-auto rounded-[2rem] border border-line bg-white p-8 text-zinc-800 shadow-[0_40px_100px_-40px_rgba(0,0,0,0.35)] md:p-14 print:rounded-none print:p-0 print:shadow-none">
+      <article className="cv-sheet mx-auto rounded-[2rem] border border-line bg-white p-8 text-zinc-800 shadow-[0_40px_100px_-40px_rgba(0,0,0,0.35)] md:p-14 print:rounded-none print:border-0 print:p-0 print:shadow-none">
         <header className="border-b border-zinc-200 pb-6">
           <div className="h-1.5 w-16 rounded-full bg-[#f24e1e]" />
           <h1 className="mt-5 text-4xl font-bold tracking-tight text-zinc-950">{personalInfo.fullName}</h1>

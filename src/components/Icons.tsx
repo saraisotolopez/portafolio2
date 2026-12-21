@@ -80,23 +80,6 @@ export function MoonIcon({ className = 'h-4 w-4' }: IconProps) {
   );
 }
 
-export function CopyIcon({ className = 'h-4 w-4' }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className={className} aria-hidden>
-      <rect x="9" y="9" width="11" height="11" rx="2.5" />
-      <path d="M5 15V6a2 2 0 0 1 2-2h8" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-export function CheckIcon({ className = 'h-4 w-4' }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} className={className} aria-hidden>
-      <path d="m5 12.5 4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 export function GlobeIcon({ className = 'h-4 w-4' }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className={className} aria-hidden>

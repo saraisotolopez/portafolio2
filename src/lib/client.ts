@@ -16,12 +16,3 @@ export function toggleTheme() {
 export function openCommandMenu() {
   window.dispatchEvent(new Event('open-command-menu'));
 }
-
-export async function copyText(text: string) {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    return false;
-  }
-}

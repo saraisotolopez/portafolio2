@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { copyText, openCommandMenu, toggleTheme } from '@/lib/client';
-import { CheckIcon, CopyIcon, MoonIcon, SearchIcon, SunIcon } from '@/components/Icons';
+import { openCommandMenu, toggleTheme } from '@/lib/client';
+import { MoonIcon, SearchIcon, SunIcon } from '@/components/Icons';
 
 /* ---------------- Tema ---------------- */
 export function ThemeToggle({ label }: { label: string }) {
@@ -87,42 +87,6 @@ export function LimaClock({ withSeconds = false }: { withSeconds?: boolean }) {
     <time className="tabular-nums" suppressHydrationWarning>
       {time ?? (withSeconds ? '--:--:--' : '--:--')}
     </time>
-  );
-}
-
-/* ---------------- Copiar al portapapeles ---------------- */
-export function CopyButton({
-  text,
-  label,
-  copiedLabel,
-  className = '',
-}: {
-  text: string;
-  label: string;
-  copiedLabel: string;
-  className?: string;
-}) {
-  const [copied, setCopied] = useState(false);
-
-  async function onClick() {
-    if (await copyText(text)) {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    }
-  }
-
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-live="polite"
-      className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
-        copied ? 'border-accent bg-accent text-white' : 'border-line bg-surface text-ink hover:border-ink'
-      } ${className}`}
-    >
-      {copied ? <CheckIcon /> : <CopyIcon />}
-      {copied ? copiedLabel : label}
-    </button>
   );
 }
 

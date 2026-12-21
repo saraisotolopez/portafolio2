@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { personalInfo } from '@/lib/data';
 import { Lang, href, t } from '@/lib/i18n';
 import { ArrowIcon, GithubIcon, LinkedinIcon } from '@/components/Icons';
-import { CopyButton, LimaClock } from '@/components/Interactive';
+import { LimaClock } from '@/components/Interactive';
 import Magnetic from '@/components/Magnetic';
 
 export default function Footer({ lang }: { lang: Lang }) {
@@ -22,22 +22,19 @@ export default function Footer({ lang }: { lang: Lang }) {
           {d.title} <span className="serif-accent text-accent">{d.titleB}</span>
         </h2>
 
-        <div className="mt-12 flex flex-col gap-6 border-y border-bg/15 py-8 md:flex-row md:items-center md:justify-between">
+        <div className="mt-12 border-y border-bg/15 py-8">
           <a
-            href={`mailto:${personalInfo.email}`}
+            href={personalInfo.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
             className="group inline-flex items-center gap-4 text-2xl font-medium tracking-tight md:text-4xl"
           >
-            <span className="link-underline">{personalInfo.email}</span>
+            <LinkedinIcon className="h-7 w-7 shrink-0 md:h-9 md:w-9" />
+            <span className="link-underline">{d.write}</span>
             <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-accent text-white transition duration-500 group-hover:rotate-45">
               <ArrowIcon className="h-5 w-5" />
             </span>
           </a>
-          <CopyButton
-            text={personalInfo.email}
-            label={d.copy}
-            copiedLabel={d.copied}
-            className="!border-bg/20 !bg-transparent !text-bg hover:!border-bg"
-          />
         </div>
 
         <div className="mt-10 grid gap-10 md:grid-cols-3">

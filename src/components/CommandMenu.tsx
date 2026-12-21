@@ -4,11 +4,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { personalInfo, projects } from '@/lib/data';
 import { Lang, href, switchPath, t } from '@/lib/i18n';
-import { copyText, toggleTheme } from '@/lib/client';
+import { toggleTheme } from '@/lib/client';
 import {
   ArrowIcon,
   ArrowRightIcon,
-  CopyIcon,
   FileIcon,
   GithubIcon,
   GlobeIcon,
@@ -41,7 +40,6 @@ export default function CommandMenu({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
-  const [toast, setToast] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
 
@@ -117,16 +115,6 @@ export default function CommandMenu({ lang }: { lang: Lang }) {
         // Cada idioma tiene su propio layout raíz: navegación completa
         run: () => window.location.assign(switchPath(pathname, lang === 'es' ? 'en' : 'es')),
       },
-      {
-        id: 'copy',
-        group: d.command.actions,
-        label: d.command.copy,
-        hint: personalInfo.email,
-        icon: <CopyIcon />,
-        run: async () => {
-          if (await copyText(personalInfo.email)) setToast(d.command.copied);
-        },
-      },
       { id: 'resume', group: d.command.actions, label: d.command.cv, icon: <FileIcon />, run: go('/cv') },
       { id: 'github', group: d.command.actions, label: d.command.github, icon: <GithubIcon className="h-4 w-4" />, run: ext(personalInfo.github) },
       { id: 'linkedin', group: d.command.actions, label: d.command.linkedin, icon: <LinkedinIcon className="h-4 w-4" />, run: ext(personalInfo.linkedin) },
@@ -141,14 +129,7 @@ export default function CommandMenu({ lang }: { lang: Lang }) {
 
   async function runItem(item: Item) {
     await item.run();
-    if (item.id === 'copy') {
-      setTimeout(() => {
-        setToast(null);
-        setMenu(false);
-      }, 900);
-    } else {
-      setMenu(false);
-    }
+    setMenu(false);
   }
 
   function onKeyDown(e: React.KeyboardEvent) {
@@ -241,7 +222,7 @@ export default function CommandMenu({ lang }: { lang: Lang }) {
                   <span className="flex-1 truncate font-medium">{item.label}</span>
                   {item.hint && (
                     <span className={`truncate font-mono text-[11px] ${i === active ? 'text-bg/60' : 'text-muted'}`}>
-                      {item.id === 'copy' && toast ? toast : item.hint}
+                      {item.hint}
                     </span>
                   )}
                 </button>
@@ -261,7 +242,6 @@ export default function CommandMenu({ lang }: { lang: Lang }) {
           <span className="flex items-center gap-1.5">
             <Kbd>Esc</Kbd> {d.command.esc}
           </span>
-          {toast && <span className="ml-auto font-medium text-accent">✓ {toast}</span>}
         </div>
       </div>
     </div>

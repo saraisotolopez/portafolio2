@@ -11,9 +11,8 @@ _Construyo cosas que funcionan, de Android a la nube._
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38BDF8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![Vercel](https://img.shields.io/badge/Deploy-Vercel-000?logo=vercel)](https://vercel.com)
-![Lighthouse](https://img.shields.io/badge/Lighthouse-100%20SEO-a3e635)
 
-[🌐 Ver sitio](https://saraisoto.vercel.app) · [💼 LinkedIn](https://www.linkedin.com/in/sarai-sthefanie-soto-lopez-219b68429) · [✉️ Contacto](mailto:sarai.soto@tecsup.edu.pe)
+[🌐 Ver sitio](https://saraisoto.vercel.app) · [💼 LinkedIn](https://www.linkedin.com/in/sarai-sthefanie-soto-lopez-219b68429)
 
 </div>
 
@@ -21,22 +20,21 @@ _Construyo cosas que funcionan, de Android a la nube._
 
 ## 📌 Sobre el proyecto
 
-Portafolio personal desarrollado con **Next.js (App Router)** aplicando las mejores prácticas de **SEO, rendimiento y optimización de recursos**. Forma parte del laboratorio **GLAB-S14 – Optimización y SEO** del curso _Desarrollo de Aplicaciones Web Avanzado_ en **Tecsup**.
+Mi portafolio personal, hecho con **Next.js (App Router)**: proyectos, trayectoria, CV descargable y estadísticas de GitHub en vivo, en español e inglés.
 
 ## ✨ Características
 
 - 🎨 **Diseño editorial** crema y tinta con un solo color de acento, modo claro/oscuro y tipografía Geist + Instrument Serif
-- ⌨️ **Interactivo**: menú de comandos (Ctrl/⌘ + K), botones magnéticos, vista previa de proyectos al pasar el mouse, filtros por categoría, contadores animados, reloj de Lima en vivo y botón para copiar el email
-- ⌨️ Texto con efecto **máquina de escribir**, órbita de tecnologías y luz que sigue al mouse
+- ⌨️ **Interactivo**: menú de comandos (Ctrl/⌘ + K), botones magnéticos, vista previa de proyectos al pasar el mouse, filtros por categoría, contadores animados, reloj de Lima en vivo y estadísticas animadas
 - 📂 **11 proyectos** con página de detalle propia generada estáticamente (SSG)
-- 📬 **Página de contacto** con formulario que abre el correo con el mensaje listo
+- 📬 **Página de contacto** con LinkedIn y GitHub
 - 🌎 **Bilingüe español / inglés** (`/` y `/en`) con botón ES/EN y `hreflang` para SEO
 - 🧭 **Trayectoria** en línea de tiempo y **CV descargable** en PDF de una hoja (`/cv`)
 - 📊 **Estadísticas de GitHub en vivo**: repos, lenguajes y actividad reciente
 - 📱 **100% responsive**, con menú móvil
 - ♿ Accesible y con soporte para `prefers-reduced-motion`
 
-## 🔍 SEO y optimización
+## 🔍 SEO y rendimiento
 
 | Técnica | Implementación |
 |---|---|
@@ -50,13 +48,6 @@ Portafolio personal desarrollado con **Next.js (App Router)** aplicando las mejo
 | Imágenes optimizadas | `next/image` con AVIF/WebP, `sizes` responsive y `loading="lazy"` |
 | Fuentes optimizadas | `next/font` (Geist, Geist Mono e Instrument Serif) sin bloqueo de render |
 | Generación estática | `generateStaticParams()` para las rutas de proyectos |
-
-### 📊 Resultados Lighthouse
-
-| | Performance | Accessibility | Best Practices | SEO |
-|---|:---:|:---:|:---:|:---:|
-| 🖥️ Desktop | 100 | 100 | 100 | 100 |
-| 📱 Mobile | 98 | 100 | 100 | 100 |
 
 ## 🗂️ Estructura
 
@@ -122,7 +113,7 @@ Desplegado en **Vercel** con deploy automático en cada `push` a `main`.
 **Sarai Sthefanie Soto López**
 Estudiante de Desarrollo de Software — Tecsup · Becaria PRONABEC
 
-[GitHub](https://github.com/saraisotolopez) · [LinkedIn](https://www.linkedin.com/in/sarai-sthefanie-soto-lopez-219b68429) · sarai.soto@tecsup.edu.pe
+[GitHub](https://github.com/saraisotolopez) · [LinkedIn](https://www.linkedin.com/in/sarai-sthefanie-soto-lopez-219b68429)
 
 ---
 

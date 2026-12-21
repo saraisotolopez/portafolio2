@@ -12,7 +12,7 @@ import ServicesList from '@/components/ServicesList';
 import { Counter, LimaClock, ShortcutKeys, WordRotator } from '@/components/Interactive';
 import { ArrowRightIcon, DownloadIcon } from '@/components/Icons';
 
-const statValues = [`${projects.length}+`, '1', '4', '100'];
+const statValues = [`${projects.length}+`, '1', '4', `${allTech.length}+`];
 const building = ['Kotlin', 'React', 'Next.js', 'Spring Boot', 'Docker', 'Go'];
 
 function SectionHead({ eyebrow, title, titleB, aside }: { eyebrow: string; title: string; titleB: string; aside?: React.ReactNode }) {

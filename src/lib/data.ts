@@ -16,7 +16,6 @@ export const personalInfo = {
     en: 'Software developer in training at Tecsup. I build mobile apps, websites and scalable backends, from Android to the cloud.',
   } as L,
   location: { es: 'Lima, Perú', en: 'Lima, Peru' } as L,
-  email: 'sarai.soto@tecsup.edu.pe',
   github: `https://github.com/${githubUser}`,
   linkedin: 'https://www.linkedin.com/in/sarai-sthefanie-soto-lopez-219b68429',
   siteUrl: 'https://saraisoto.vercel.app',
