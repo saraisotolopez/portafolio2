@@ -8,7 +8,7 @@ interface RevealProps {
   className?: string;
 }
 
-// Aparece con animación cuando entra en pantalla al hacer scroll
+// Aparece con un deslizamiento suave cuando entra en pantalla al hacer scroll
 export default function Reveal({ children, delay = 0, className = '' }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -23,7 +23,7 @@ export default function Reveal({ children, delay = 0, className = '' }: RevealPr
           observer.disconnect();
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -32,8 +32,8 @@ export default function Reveal({ children, delay = 0, className = '' }: RevealPr
   return (
     <div
       ref={ref}
-      className={`transition-all duration-1000 ease-out ${
-        visible ? 'translate-y-0 opacity-100 blur-0' : 'translate-y-12 opacity-0 blur-sm'
+      className={`transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] ${
+        visible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
       } ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >

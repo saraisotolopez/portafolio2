@@ -11,76 +11,49 @@ interface ProjectCardProps {
 }
 
 export default function ProjectCard({ project, index = 0, lang }: ProjectCardProps) {
-  const [from, to] = project.accent;
-
   return (
     <Link
       href={href(lang, `/projects/${project.slug}`)}
-      className="group relative block animate-fade-up rounded-3xl bg-white/10 p-px transition duration-500 hover:-translate-y-2 hover:bg-linear-to-br hover:from-pink hover:via-violet hover:to-cyan hover:shadow-[0_30px_80px_-20px_rgba(139,92,246,0.55)]"
-      style={{ animationDelay: `${index * 100}ms` }}
+      className="group block animate-pop"
+      style={{ animationDelay: `${index * 60}ms` }}
     >
-      <article className="flex h-full flex-col overflow-hidden rounded-[23px] bg-ink-900">
-        {/* Imagen con lazy loading */}
-        <div className="relative h-56 overflow-hidden">
+      <article>
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-soft">
           <Image
             src={project.image}
             alt={project.title}
             fill
             loading="lazy"
-            className="object-cover transition duration-700 group-hover:scale-110"
+            className="object-cover transition duration-700 ease-out group-hover:scale-[1.06]"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
-          {/* Capa de color del proyecto */}
-          <div
-            className="absolute inset-0 opacity-40 mix-blend-color transition duration-500 group-hover:opacity-0"
-            style={{ background: `linear-gradient(135deg, ${from}, ${to})` }}
-          />
-          <div className="absolute inset-0 bg-linear-to-t from-ink-900 via-ink-900/30 to-transparent" />
-
-          {/* Etiquetas */}
-          <div className="absolute left-4 right-4 top-4 flex items-start justify-between gap-2">
-            {project.badge ? (
-              <span
-                className="rounded-full px-3 py-1 font-mono text-[11px] font-semibold text-ink-950 shadow-lg"
-                style={{ background: `linear-gradient(90deg, ${from}, ${to})` }}
-              >
-                ★ {project.badge[lang]}
-              </span>
-            ) : (
-              <span />
-            )}
-            <span className="rounded-full border border-white/15 bg-ink-950/60 px-3 py-1 font-mono text-[11px] text-zinc-200 backdrop-blur">
+          <div className="absolute inset-0 bg-ink/0 transition duration-500 group-hover:bg-ink/15" />
+          <div className="absolute left-4 top-4 flex flex-wrap gap-2">
+            <span className="rounded-full bg-bg/90 px-3 py-1 font-mono text-[11px] text-ink backdrop-blur">
               {project.category}
             </span>
-          </div>
-
-          {/* Título sobre la imagen */}
-          <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-3">
-            <h3 className="text-2xl font-bold leading-tight text-white drop-shadow-lg">{project.title}</h3>
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur transition duration-300 group-hover:rotate-45 group-hover:bg-white group-hover:text-ink-950">
-              <ArrowIcon />
-            </span>
-          </div>
-        </div>
-
-        <div className="flex grow flex-col p-6 pt-4">
-          <p className="mb-5 line-clamp-2 text-sm leading-relaxed text-zinc-400">{project.description[lang]}</p>
-
-          <div className="mt-auto flex flex-wrap gap-2">
-            {project.technologies.slice(0, 3).map((tech) => (
-              <span
-                key={tech}
-                className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] text-zinc-300"
-              >
-                {tech}
-              </span>
-            ))}
-            {project.technologies.length > 3 && (
-              <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] text-zinc-500">
-                +{project.technologies.length - 3}
+            {project.badge && (
+              <span className="rounded-full bg-accent px-3 py-1 font-mono text-[11px] text-white">
+                {project.badge[lang]}
               </span>
             )}
           </div>
+          <span className="absolute bottom-4 right-4 grid h-12 w-12 translate-y-3 place-items-center rounded-full bg-bg text-ink opacity-0 shadow-lg transition duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+            <ArrowIcon className="h-5 w-5 transition duration-500 group-hover:rotate-45" />
+          </span>
+        </div>
+
+        <div className="mt-5 flex items-start justify-between gap-4">
+          <h3 className="text-xl font-semibold tracking-tight text-ink md:text-2xl">{project.title}</h3>
+          <span className="mt-1.5 font-mono text-xs text-muted">{String(index + 1).padStart(2, '0')}</span>
+        </div>
+        <p className="mt-2 line-clamp-2 text-[15px] leading-relaxed text-muted">{project.description[lang]}</p>
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          {project.technologies.slice(0, 4).map((tech) => (
+            <span key={tech} className="rounded-full border border-line px-2.5 py-1 font-mono text-[11px] text-muted">
+              {tech}
+            </span>
+          ))}
         </div>
       </article>
     </Link>

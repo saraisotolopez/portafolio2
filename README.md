@@ -25,7 +25,8 @@ Portafolio personal desarrollado con **Next.js (App Router)** aplicando las mejo
 
 ## ✨ Características
 
-- 🎨 **Diseño premium** estilo terminal oscuro con degradados "aurora", efecto glass y animaciones
+- 🎨 **Diseño editorial** crema y tinta con un solo color de acento, modo claro/oscuro y tipografía Geist + Instrument Serif
+- ⌨️ **Interactivo**: menú de comandos (Ctrl/⌘ + K), botones magnéticos, vista previa de proyectos al pasar el mouse, filtros por categoría, contadores animados, reloj de Lima en vivo y botón para copiar el email
 - ⌨️ Texto con efecto **máquina de escribir**, órbita de tecnologías y luz que sigue al mouse
 - 📂 **11 proyectos** con página de detalle propia generada estáticamente (SSG)
 - 📬 **Página de contacto** con formulario que abre el correo con el mensaje listo
@@ -47,7 +48,7 @@ Portafolio personal desarrollado con **Next.js (App Router)** aplicando las mejo
 | Datos estructurados | JSON-LD tipo `Person` (schema.org) |
 | URLs canónicas | `alternates.canonical` y `hreflang` (es/en) en cada página |
 | Imágenes optimizadas | `next/image` con AVIF/WebP, `sizes` responsive y `loading="lazy"` |
-| Fuentes optimizadas | `next/font` (Space Grotesk + JetBrains Mono) sin bloqueo de render |
+| Fuentes optimizadas | `next/font` (Geist, Geist Mono e Instrument Serif) sin bloqueo de render |
 | Generación estática | `generateStaticParams()` para las rutas de proyectos |
 
 ### 📊 Resultados Lighthouse

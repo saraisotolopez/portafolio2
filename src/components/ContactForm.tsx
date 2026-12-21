@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { personalInfo } from '@/lib/data';
 import { Lang, t } from '@/lib/i18n';
+import { ArrowRightIcon, CheckIcon } from '@/components/Icons';
 
 export default function ContactForm({ lang }: { lang: Lang }) {
   const d = t(lang).form;
@@ -25,13 +26,16 @@ export default function ContactForm({ lang }: { lang: Lang }) {
     e.currentTarget.reset();
   }
 
-  const inputClass =
-    'w-full rounded-2xl border border-white/10 bg-ink-950/60 px-5 py-3.5 text-white placeholder:text-zinc-600 outline-none transition focus:border-violet focus:ring-4 focus:ring-violet/20';
+  // Campos con línea inferior y etiqueta que sube al escribir
+  const field =
+    'peer w-full border-0 border-b border-line bg-transparent px-0 pb-3 pt-6 text-lg text-ink outline-none transition-colors placeholder:text-transparent focus:border-accent';
+  const label =
+    'pointer-events-none absolute left-0 top-6 text-lg text-muted transition-all duration-300 peer-focus:top-0 peer-focus:text-xs peer-focus:text-accent peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:text-xs';
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
-      <div>
-        <p className="mb-3 text-sm font-medium text-zinc-300">{d.subjectQ}</p>
+    <form onSubmit={handleSubmit} className="space-y-8">
+      <fieldset>
+        <legend className="eyebrow mb-4">{d.subjectQ}</legend>
         <div className="flex flex-wrap gap-2">
           {d.subjects.map((s) => (
             <button
@@ -39,43 +43,57 @@ export default function ContactForm({ lang }: { lang: Lang }) {
               type="button"
               onClick={() => setSubject(s)}
               aria-pressed={subject === s}
-              className={`rounded-full px-4 py-2 text-sm font-medium transition ${
-                subject === s
-                  ? 'bg-linear-to-r from-pink via-violet to-cyan text-white'
-                  : 'border border-white/10 text-zinc-400 hover:border-white/30 hover:text-white'
+              className={`rounded-full border px-4 py-2 text-sm transition ${
+                subject === s ? 'border-ink bg-ink text-bg' : 'border-line text-muted hover:border-ink hover:text-ink'
               }`}
             >
               {s}
             </button>
           ))}
         </div>
+      </fieldset>
+
+      <div className="grid gap-8 sm:grid-cols-2">
+        <div className="relative">
+          <input id="cf-name" name="name" required placeholder={d.namePh} className={field} />
+          <label htmlFor="cf-name" className={label}>
+            {d.name}
+          </label>
+        </div>
+        <div className="relative">
+          <input id="cf-email" name="email" type="email" required placeholder={d.emailPh} className={field} />
+          <label htmlFor="cf-email" className={label}>
+            {d.email}
+          </label>
+        </div>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <label className="block">
-          <span className="mb-2 block text-sm font-medium text-zinc-300">{d.name}</span>
-          <input name="name" required placeholder={d.namePh} className={inputClass} />
-        </label>
-        <label className="block">
-          <span className="mb-2 block text-sm font-medium text-zinc-300">{d.email}</span>
-          <input name="email" type="email" required placeholder={d.emailPh} className={inputClass} />
+      <div className="relative">
+        <textarea id="cf-msg" name="message" required rows={4} placeholder={d.messagePh} className={`${field} resize-none`} />
+        <label htmlFor="cf-msg" className={label}>
+          {d.message}
         </label>
       </div>
-
-      <label className="block">
-        <span className="mb-2 block text-sm font-medium text-zinc-300">{d.message}</span>
-        <textarea name="message" required rows={6} placeholder={d.messagePh} className={`${inputClass} resize-none`} />
-      </label>
 
       <button
         type="submit"
-        className="group w-full rounded-2xl bg-linear-to-r from-pink via-violet to-cyan px-6 py-4 font-semibold text-white shadow-[0_15px_40px_-10px_rgba(139,92,246,0.7)] transition hover:scale-[1.01]"
+        className="group inline-flex w-full items-center justify-between gap-4 rounded-full bg-ink py-1.5 pl-6 pr-1.5 font-medium text-bg transition hover:bg-ink/90 sm:w-auto"
       >
-        {d.send} <span className="inline-block transition group-hover:translate-x-1">→</span>
+        {d.send}
+        <span className="relative grid h-11 w-11 place-items-center overflow-hidden rounded-full bg-accent text-white">
+          <span className="transition duration-300 group-hover:translate-x-[180%]">
+            <ArrowRightIcon />
+          </span>
+          <span className="absolute -translate-x-[180%] transition duration-300 group-hover:translate-x-0">
+            <ArrowRightIcon />
+          </span>
+        </span>
       </button>
 
       {sent && (
-        <p className="animate-fade-up rounded-2xl border border-lime/30 bg-lime/10 p-4 text-center text-sm text-lime">{d.sent}</p>
+        <p className="flex items-center gap-2 rounded-2xl bg-accent-soft p-4 text-sm text-ink animate-pop">
+          <CheckIcon className="h-4 w-4 text-accent" /> {d.sent}
+        </p>
       )}
     </form>
   );

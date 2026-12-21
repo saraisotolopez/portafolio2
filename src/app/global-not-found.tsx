@@ -1,10 +1,17 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Space_Grotesk, JetBrains_Mono } from 'next/font/google';
+import { Geist, Instrument_Serif } from 'next/font/google';
 import './globals.css';
+import { themeInitScript } from '@/lib/theme-script';
 
-const grotesk = Space_Grotesk({ subsets: ['latin'], display: 'swap', variable: '--font-grotesk' });
-const jetbrains = JetBrains_Mono({ subsets: ['latin'], display: 'swap', variable: '--font-jetbrains' });
+const geist = Geist({ subsets: ['latin'], display: 'swap', variable: '--font-geist' });
+const instrument = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  display: 'swap',
+  variable: '--font-instrument',
+});
 
 export const metadata: Metadata = {
   title: '404 | Sarai Soto',
@@ -13,26 +20,25 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   return (
-    <html lang="es" className={`${grotesk.variable} ${jetbrains.variable}`}>
-      <body className="flex min-h-screen items-center justify-center px-6">
-        <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
-          <div className="absolute -top-40 left-1/4 h-[30rem] w-[30rem] rounded-full bg-violet/25 blur-[120px]" />
-          <div className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
+    <html lang="es" suppressHydrationWarning className={`${geist.variable} ${instrument.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="flex min-h-screen flex-col items-center justify-center px-6 text-center">
+        <p className="eyebrow">Error 404</p>
+        <h1 className="display mt-4 text-[clamp(6rem,22vw,16rem)]">
+          4<span className="serif-accent text-accent">0</span>4
+        </h1>
+        <p className="mt-2 text-2xl">Esta página no existe.</p>
+        <p className="text-muted">This page doesn’t exist.</p>
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
+          <Link href="/" className="rounded-full bg-ink px-6 py-3.5 font-medium text-bg transition hover:bg-ink/90">
+            ← Volver al inicio
+          </Link>
+          <Link href="/en" className="rounded-full border border-line bg-surface px-6 py-3.5 font-medium transition hover:border-ink">
+            ← Back home
+          </Link>
         </div>
-        <main className="text-center">
-          <p className="font-mono text-sm text-pink">{'// error 404'}</p>
-          <h1 className="text-gradient mt-3 text-8xl font-bold tracking-tighter md:text-9xl">404</h1>
-          <p className="mt-4 text-xl text-white">Esta página no existe.</p>
-          <p className="text-zinc-500">This page doesn&apos;t exist.</p>
-          <div className="mt-10 flex justify-center gap-3">
-            <Link href="/" className="rounded-2xl bg-white px-6 py-3 font-semibold text-ink-950 transition hover:scale-105">
-              ← Inicio
-            </Link>
-            <Link href="/en" className="glass rounded-2xl px-6 py-3 font-semibold text-white transition hover:bg-white/10">
-              ← Home
-            </Link>
-          </div>
-        </main>
       </body>
     </html>
   );
