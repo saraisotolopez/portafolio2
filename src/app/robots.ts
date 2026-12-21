@@ -6,12 +6,12 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: '*',
-        allow: ['/', '/contact'],
+        allow: '/',
         disallow: ['/api/', '/admin/', '/_next/'],
       },
       {
         userAgent: 'Googlebot',
-        allow: ['/', '/contact'],
+        allow: '/',
         disallow: ['/api/', '/admin/'],
       },
     ],

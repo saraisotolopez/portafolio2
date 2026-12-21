@@ -29,6 +29,9 @@ Portafolio personal desarrollado con **Next.js (App Router)** aplicando las mejo
 - ⌨️ Texto con efecto **máquina de escribir**, órbita de tecnologías y luz que sigue al mouse
 - 📂 **11 proyectos** con página de detalle propia generada estáticamente (SSG)
 - 📬 **Página de contacto** con formulario que abre el correo con el mensaje listo
+- 🌎 **Bilingüe español / inglés** (`/` y `/en`) con botón ES/EN y `hreflang` para SEO
+- 🧭 **Trayectoria** en línea de tiempo y **CV descargable** en PDF de una hoja (`/cv`)
+- 📊 **Estadísticas de GitHub en vivo**: repos, lenguajes y actividad reciente
 - 📱 **100% responsive**, con menú móvil
 - ♿ Accesible y con soporte para `prefers-reduced-motion`
 
@@ -42,7 +45,7 @@ Portafolio personal desarrollado con **Next.js (App Router)** aplicando las mejo
 | Sitemap dinámico | `app/sitemap.ts` → `/sitemap.xml` |
 | Robots | `app/robots.ts` → `/robots.txt` |
 | Datos estructurados | JSON-LD tipo `Person` (schema.org) |
-| URLs canónicas | `alternates.canonical` en cada página |
+| URLs canónicas | `alternates.canonical` y `hreflang` (es/en) en cada página |
 | Imágenes optimizadas | `next/image` con AVIF/WebP, `sizes` responsive y `loading="lazy"` |
 | Fuentes optimizadas | `next/font` (Space Grotesk + JetBrains Mono) sin bloqueo de render |
 | Generación estática | `generateStaticParams()` para las rutas de proyectos |
@@ -59,21 +62,19 @@ Portafolio personal desarrollado con **Next.js (App Router)** aplicando las mejo
 ```
 src/
 ├── app/
-│   ├── layout.tsx              # Layout raíz + metadata global + JSON-LD
-│   ├── page.tsx                # Inicio
-│   ├── about/page.tsx          # Sobre mí
-│   ├── contact/page.tsx        # Contacto
-│   ├── projects/
-│   │   ├── page.tsx            # Listado de proyectos
-│   │   └── [slug]/
-│   │       ├── page.tsx        # Detalle con meta tags dinámicos
-│   │       └── opengraph-image.tsx
+│   ├── (es)/                   # Español (layout raíz con lang="es"): /, /projects, /about, /cv, /contact
+│   ├── (en)/en/                # Inglés (layout raíz con lang="en"): /en, /en/projects, ...
+│   ├── global-not-found.tsx    # 404 bilingüe
 │   ├── opengraph-image.tsx     # Imagen OG del sitio
-│   ├── sitemap.ts              # Sitemap dinámico
+│   ├── sitemap.ts              # Sitemap con las dos versiones
 │   ├── robots.ts               # robots.txt
-│   └── globals.css             # Tema, animaciones y utilidades
-├── components/                 # Header, Footer, ProjectCard, ContactForm, etc.
-├── lib/data.ts                 # Datos personales y proyectos
+│   └── globals.css             # Tema, animaciones, utilidades y estilos de impresión
+├── views/                      # Contenido de cada página, compartido por los dos idiomas
+├── components/                 # Header (con ES/EN), Footer, GithubStats, ProjectCard, etc.
+├── lib/
+│   ├── data.ts                 # Datos personales, proyectos y trayectoria (es/en)
+│   ├── i18n.ts                 # Textos de la interfaz en español e inglés
+│   └── metadata.ts             # Metadata base por idioma
 └── types/index.ts              # Tipos TypeScript
 ```
 
@@ -82,7 +83,7 @@ src/
 **Requisitos:** Node.js 18.18 o superior
 
 ```bash
-git clone https://github.com/saraisoto-crypto/portafolio2.git
+git clone https://github.com/saraisotolopez/portafolio2.git
 cd portafolio2
 npm install
 npm run dev
@@ -101,11 +102,13 @@ Abre [http://localhost:3000](http://localhost:3000).
 
 | Ruta | Descripción |
 |---|---|
-| `/` | Inicio |
+| `/` | Inicio (con estadísticas de GitHub en vivo) |
 | `/projects` | Todos los proyectos |
 | `/projects/[slug]` | Detalle de cada proyecto |
-| `/about` | Sobre mí |
+| `/about` | Sobre mí y trayectoria |
+| `/cv` | CV listo para descargar en PDF |
 | `/contact` | Contacto |
+| `/en/...` | Las mismas páginas en inglés |
 | `/sitemap.xml` | Sitemap |
 | `/robots.txt` | Robots |
 
@@ -118,7 +121,7 @@ Desplegado en **Vercel** con deploy automático en cada `push` a `main`.
 **Sarai Sthefanie Soto López**
 Estudiante de Desarrollo de Software — Tecsup · Becaria PRONABEC
 
-[GitHub](https://github.com/saraisoto-crypto) · [LinkedIn](https://www.linkedin.com/in/sarai-sthefanie-soto-lopez-219b68429) · sarai.soto@tecsup.edu.pe
+[GitHub](https://github.com/saraisotolopez) · [LinkedIn](https://www.linkedin.com/in/sarai-sthefanie-soto-lopez-219b68429) · sarai.soto@tecsup.edu.pe
 
 ---
 

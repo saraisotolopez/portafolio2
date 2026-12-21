@@ -1,19 +1,18 @@
 import { Metadata } from 'next';
-import { personalInfo } from '@/lib/data';
+import { githubUser, personalInfo } from '@/lib/data';
+import { Lang, alternates, t } from '@/lib/i18n';
 import ContactForm from '@/components/ContactForm';
 import { GithubIcon, LinkedinIcon, MailIcon, PinIcon } from '@/components/Icons';
 
-export const metadata: Metadata = {
-  title: 'Contacto',
-  description: `Contacta a ${personalInfo.name} para prácticas, proyectos freelance o colaboraciones en desarrollo de software.`,
-  alternates: {
-    canonical: '/contact',
-  },
-  openGraph: {
-    title: `Contacto - ${personalInfo.name}`,
-    description: 'Escríbeme para prácticas, proyectos freelance o colaboraciones.',
-  },
-};
+export function contactMetadata(lang: Lang): Metadata {
+  const d = t(lang).contact;
+  return {
+    title: d.metaTitle,
+    description: d.metaDesc,
+    alternates: alternates(lang, '/contact'),
+    openGraph: { title: `${d.metaTitle} - ${personalInfo.name}`, description: d.metaDesc },
+  };
+}
 
 const channels = [
   {
@@ -32,25 +31,25 @@ const channels = [
   },
   {
     label: 'GitHub',
-    value: '@saraisoto-crypto',
+    value: `@${githubUser}`,
     href: personalInfo.github,
     icon: GithubIcon,
     color: 'from-cyan to-lime',
   },
 ];
 
-export default function ContactPage() {
+export default function ContactView({ lang }: { lang: Lang }) {
+  const d = t(lang).contact;
   return (
     <div className="mx-auto max-w-6xl px-6 py-20">
       <div className="grid gap-14 lg:grid-cols-[1fr_1.2fr]">
         <div className="animate-fade-up">
-          <p className="font-mono text-sm text-pink">{'// ./contactar.sh'}</p>
+          <p className="font-mono text-sm text-pink">{d.tag}</p>
           <h1 className="mt-3 text-5xl font-bold tracking-tight text-white md:text-7xl">
-            Hablemos<span className="text-gradient">.</span>
+            {d.title}<span className="text-gradient">.</span>
           </h1>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-zinc-400">
-            ¿Tienes una práctica, un proyecto freelance o una idea en mente? Escríbeme. Respondo
-            normalmente en menos de 24 horas.
+            {d.text}
           </p>
 
           <div className="mt-10 space-y-4">
@@ -83,18 +82,18 @@ export default function ContactPage() {
               </span>
               <span>
                 <span className="block font-mono text-xs uppercase tracking-widest text-zinc-500">
-                  Ubicación
+                  {d.location}
                 </span>
-                <span className="block font-medium text-white">{personalInfo.location} · Remoto 🌎</span>
+                <span className="block font-medium text-white">{personalInfo.location[lang]} · {d.remote}</span>
               </span>
             </div>
           </div>
         </div>
 
         <div className="animate-fade-up rounded-[2rem] border-gradient p-7 [animation-delay:150ms] md:p-10">
-          <h2 className="text-2xl font-bold text-white">Envíame un mensaje</h2>
-          <p className="mb-8 mt-2 text-zinc-400">Completa el formulario y se abrirá tu correo con todo listo.</p>
-          <ContactForm />
+          <h2 className="text-2xl font-bold text-white">{d.formTitle}</h2>
+          <p className="mb-8 mt-2 text-zinc-400">{d.formText}</p>
+          <ContactForm lang={lang} />
         </div>
       </div>
     </div>

@@ -19,7 +19,7 @@ export default function Spotlight() {
     <div
       ref={ref}
       aria-hidden
-      className="pointer-events-none fixed inset-0 -z-10 hidden md:block"
+      className="pointer-events-none fixed inset-0 -z-10 hidden md:block print:hidden"
       style={{
         background:
           'radial-gradient(650px circle at var(--x, 70%) var(--y, 20%), rgba(139, 92, 246, 0.16), transparent 45%)',

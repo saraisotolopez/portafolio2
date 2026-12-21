@@ -3,50 +3,30 @@ import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { projects } from '@/lib/data';
+import { Lang, alternates, href, t } from '@/lib/i18n';
 import { GithubIcon, ArrowIcon } from '@/components/Icons';
 
-type Props = {
-  params: Promise<{ slug: string }>;
-};
-
-export async function generateStaticParams() {
-  return projects.map((project) => ({
-    slug: project.slug,
-  }));
+export function projectParams() {
+  return projects.map((project) => ({ slug: project.slug }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
+export function projectMetadata(lang: Lang, slug: string): Metadata {
   const project = projects.find((p) => p.slug === slug);
+  if (!project) return { title: t(lang).project.notFound };
 
-  if (!project) {
-    return {
-      title: 'Proyecto no encontrado',
-    };
-  }
-
+  const description = project.description[lang];
   return {
     title: project.title,
-    description: project.description,
+    description,
     keywords: project.technologies,
-    alternates: {
-      canonical: `/projects/${project.slug}`,
-    },
-    openGraph: {
-      title: project.title,
-      description: project.description,
-      type: 'article',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: project.title,
-      description: project.description,
-    },
+    alternates: alternates(lang, `/projects/${project.slug}`),
+    openGraph: { title: project.title, description, type: 'article' },
+    twitter: { card: 'summary_large_image', title: project.title, description },
   };
 }
 
-export default async function ProjectDetailPage({ params }: Props) {
-  const { slug } = await params;
+export default function ProjectDetailView({ lang, slug }: { lang: Lang; slug: string }) {
+  const d = t(lang).project;
   const index = projects.findIndex((p) => p.slug === slug);
   const project = projects[index];
 
@@ -59,10 +39,10 @@ export default async function ProjectDetailPage({ params }: Props) {
   return (
     <div className="mx-auto max-w-6xl px-6 py-16">
       <Link
-        href="/projects"
+        href={href(lang, '/projects')}
         className="mb-10 inline-flex items-center gap-2 font-mono text-sm text-zinc-400 transition hover:text-white"
       >
-        ← cd ../proyectos
+        {d.back}
       </Link>
 
       <article>
@@ -76,14 +56,14 @@ export default async function ProjectDetailPage({ params }: Props) {
             </span>
             {project.badge && (
               <span className="inline-block rounded-full border border-white/20 bg-white/5 px-4 py-1.5 font-mono text-xs font-semibold text-white">
-                ★ {project.badge}
+                ★ {project.badge[lang]}
               </span>
             )}
           </div>
           <h1 className="mt-5 text-5xl font-bold tracking-tight text-white md:text-7xl">
             {project.title}
           </h1>
-          <p className="mt-5 max-w-3xl text-xl text-zinc-400">{project.description}</p>
+          <p className="mt-5 max-w-3xl text-xl text-zinc-400">{project.description[lang]}</p>
         </header>
 
         <div className="group relative mt-12 h-72 animate-fade-up overflow-hidden rounded-3xl border border-white/10 [animation-delay:150ms] md:h-[30rem]">
@@ -104,12 +84,12 @@ export default async function ProjectDetailPage({ params }: Props) {
 
         <div className="mt-14 grid gap-10 lg:grid-cols-[1.6fr_1fr]">
           <div>
-            <h2 className="font-mono text-sm text-pink">{'// sobre el proyecto'}</h2>
-            <p className="mt-4 text-lg leading-relaxed text-zinc-300">{project.longDescription}</p>
+            <h2 className="font-mono text-sm text-pink">{d.about}</h2>
+            <p className="mt-4 text-lg leading-relaxed text-zinc-300">{project.longDescription[lang]}</p>
 
-            <h2 className="mt-12 font-mono text-sm text-pink">{'// lo más destacado'}</h2>
+            <h2 className="mt-12 font-mono text-sm text-pink">{d.highlights}</h2>
             <ul className="mt-5 space-y-3">
-              {project.highlights.map((item) => (
+              {project.highlights[lang].map((item) => (
                 <li key={item} className="glass flex items-start gap-3 rounded-2xl p-4 text-zinc-200">
                   <span className="mt-0.5 text-lime">✓</span>
                   {item}
@@ -120,7 +100,7 @@ export default async function ProjectDetailPage({ params }: Props) {
 
           <aside className="h-fit space-y-6 rounded-3xl border-gradient p-7 lg:sticky lg:top-28">
             <div>
-              <h2 className="mb-4 font-mono text-sm text-zinc-500">Tecnologías Utilizadas</h2>
+              <h2 className="mb-4 font-mono text-sm text-zinc-500">{d.tech}</h2>
               <div className="flex flex-wrap gap-2">
                 {project.technologies.map((tech) => (
                   <span
@@ -141,7 +121,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-pink via-violet to-cyan px-6 py-3.5 font-semibold text-white transition hover:scale-[1.02]"
                 >
-                  Ver Demo <ArrowIcon />
+                  {d.demo} <ArrowIcon />
                 </a>
               )}
               {project.githubUrl && (
@@ -151,7 +131,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 rounded-2xl bg-white px-6 py-3.5 font-semibold text-ink-950 transition hover:scale-[1.02]"
                 >
-                  <GithubIcon /> Ver Código
+                  <GithubIcon /> {d.code}
                 </a>
               )}
             </div>
@@ -161,11 +141,11 @@ export default async function ProjectDetailPage({ params }: Props) {
 
       {/* Siguiente proyecto */}
       <Link
-        href={`/projects/${next.slug}`}
+        href={href(lang, `/projects/${next.slug}`)}
         className="group mt-24 flex items-center justify-between rounded-3xl border border-white/10 p-8 transition hover:border-white/30 hover:bg-white/5"
       >
         <div>
-          <p className="font-mono text-sm text-zinc-500">siguiente proyecto</p>
+          <p className="font-mono text-sm text-zinc-500">{d.next}</p>
           <p className="mt-1 text-3xl font-bold text-white transition group-hover:text-gradient md:text-4xl">
             {next.title}
           </p>

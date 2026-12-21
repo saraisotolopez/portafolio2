@@ -1,38 +1,36 @@
 import { Metadata } from 'next';
 import { projects } from '@/lib/data';
+import { Lang, alternates, t } from '@/lib/i18n';
 import ProjectCard from '@/components/ProjectCard';
 
-export const metadata: Metadata = {
-  title: 'Proyectos',
-  description:
-    'Explora los proyectos de Sarai Soto: apps Android con Kotlin, aplicaciones web con React y backends con Spring Boot y microservicios.',
-  alternates: {
-    canonical: '/projects',
-  },
-  openGraph: {
-    title: 'Proyectos - Portafolio de Sarai Soto',
-    description: 'Apps móviles, web y backends construidos por Sarai Soto.',
-  },
-};
+export function projectsMetadata(lang: Lang): Metadata {
+  const d = t(lang).projects;
+  return {
+    title: d.metaTitle,
+    description: d.metaDesc,
+    alternates: alternates(lang, '/projects'),
+    openGraph: { title: `${d.metaTitle} - Sarai Soto`, description: d.metaDesc },
+  };
+}
 
-export default function ProjectsPage() {
+export default function ProjectsView({ lang }: { lang: Lang }) {
+  const d = t(lang).projects;
   const categories = Array.from(new Set(projects.map((p) => p.category)));
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-20">
       <header className="mb-16 animate-fade-up">
-        <p className="font-mono text-sm text-pink">{'// ls ~/proyectos'}</p>
+        <p className="font-mono text-sm text-pink">{d.tag}</p>
         <h1 className="mt-3 text-5xl font-bold tracking-tight text-white md:text-7xl">
-          Mis <span className="text-gradient">Proyectos</span>
+          {d.title1} <span className="text-gradient">{d.title2}</span>
         </h1>
         <p className="mt-5 max-w-2xl text-lg text-zinc-400">
-          Desde mi tesis en producción para un cliente real hasta apps Android offline-first,
-          APIs seguras y sistemas que escalan en la nube.
+          {d.text}
         </p>
 
         <div className="mt-8 flex flex-wrap gap-2">
           <span className="rounded-full bg-white px-4 py-1.5 font-mono text-xs font-semibold text-ink-950">
-            {projects.length} proyectos
+            {d.count(projects.length)}
           </span>
           {categories.map((cat) => (
             <span
@@ -47,7 +45,7 @@ export default function ProjectsPage() {
 
       <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((project, i) => (
-          <ProjectCard key={project.slug} project={project} index={i} />
+          <ProjectCard key={project.slug} project={project} index={i} lang={lang} />
         ))}
       </div>
     </div>

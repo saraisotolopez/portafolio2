@@ -1,13 +1,15 @@
+import type { L } from '@/lib/i18n';
+
 export interface Project {
   slug: string;
   title: string;
-  description: string;
-  longDescription: string;
+  description: L;
+  longDescription: L;
   category: 'Full Stack' | 'Backend' | 'Frontend' | 'Mobile' | 'Cloud';
   image: string;
-  badge?: string;
+  badge?: L;
   technologies: string[];
-  highlights: string[];
+  highlights: L<string[]>;
   accent: [string, string];
   demoUrl?: string;
   githubUrl?: string;
@@ -15,15 +17,14 @@ export interface Project {
 }
 
 export interface SkillGroup {
-  title: string;
+  title: L;
   icon: string;
   items: string[];
 }
 
-export interface Metadata {
-  title: string;
-  description: string;
-  keywords?: string[];
-  author?: string;
-  ogImage?: string;
+export interface TimelineItem {
+  period: L;
+  title: L;
+  text: L;
+  tags?: string[];
 }

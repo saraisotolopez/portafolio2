@@ -2,18 +2,20 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Project } from '@/types';
 import { ArrowIcon } from '@/components/Icons';
+import { Lang, href } from '@/lib/i18n';
 
 interface ProjectCardProps {
   project: Project;
   index?: number;
+  lang: Lang;
 }
 
-export default function ProjectCard({ project, index = 0 }: ProjectCardProps) {
+export default function ProjectCard({ project, index = 0, lang }: ProjectCardProps) {
   const [from, to] = project.accent;
 
   return (
     <Link
-      href={`/projects/${project.slug}`}
+      href={href(lang, `/projects/${project.slug}`)}
       className="group relative block animate-fade-up rounded-3xl bg-white/10 p-px transition duration-500 hover:-translate-y-2 hover:bg-linear-to-br hover:from-pink hover:via-violet hover:to-cyan hover:shadow-[0_30px_80px_-20px_rgba(139,92,246,0.55)]"
       style={{ animationDelay: `${index * 100}ms` }}
     >
@@ -42,7 +44,7 @@ export default function ProjectCard({ project, index = 0 }: ProjectCardProps) {
                 className="rounded-full px-3 py-1 font-mono text-[11px] font-semibold text-ink-950 shadow-lg"
                 style={{ background: `linear-gradient(90deg, ${from}, ${to})` }}
               >
-                ★ {project.badge}
+                ★ {project.badge[lang]}
               </span>
             ) : (
               <span />
@@ -62,7 +64,7 @@ export default function ProjectCard({ project, index = 0 }: ProjectCardProps) {
         </div>
 
         <div className="flex grow flex-col p-6 pt-4">
-          <p className="mb-5 line-clamp-2 text-sm leading-relaxed text-zinc-400">{project.description}</p>
+          <p className="mb-5 line-clamp-2 text-sm leading-relaxed text-zinc-400">{project.description[lang]}</p>
 
           <div className="mt-auto flex flex-wrap gap-2">
             {project.technologies.slice(0, 3).map((tech) => (

@@ -171,3 +171,28 @@ body {
     scroll-behavior: auto !important;
   }
 }
+/* ---------- Impresión (CV en PDF) ---------- */
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm 12mm;
+  }
+  html {
+    color-scheme: light;
+  }
+  body {
+    background: #fff !important;
+    color: #27272a;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .cv-sheet a {
+    text-decoration: none;
+  }
+  /* Todo el CV en una sola hoja A4 */
+  .cv-sheet {
+    zoom: 0.87;
+  }
+}

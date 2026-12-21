@@ -1,12 +1,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { projects, personalInfo, allTech } from '@/lib/data';
+import { Lang, href, t } from '@/lib/i18n';
+import GithubStats from '@/components/GithubStats';
 import ProjectCard from '@/components/ProjectCard';
 import Typewriter from '@/components/Typewriter';
 import Reveal from '@/components/Reveal';
 import { GithubIcon, LinkedinIcon, MailIcon } from '@/components/Icons';
-
-const roles = ['Android Developer', 'Frontend con React', 'Backend con Spring Boot', 'futura Cloud Engineer'];
 
 const orbit = [
   { label: 'Kotlin', pos: 'left-1/2 top-0 -translate-x-1/2 -translate-y-1/2' },
@@ -15,12 +15,7 @@ const orbit = [
   { label: 'AWS', pos: 'left-0 top-1/2 -translate-x-1/2 -translate-y-1/2' },
 ];
 
-const stats = [
-  { value: `${projects.length}+`, label: 'Proyectos publicados' },
-  { value: '4', label: 'Stacks dominados' },
-  { value: '5°', label: 'Ciclo en Tecsup' },
-  { value: '100', label: 'Lighthouse SEO' },
-];
+const statValues = [`${projects.length}+`, '4', '5°', '100'];
 
 function PeruFlag() {
   return (
@@ -32,7 +27,9 @@ function PeruFlag() {
   );
 }
 
-export default function Home() {
+export default function HomeView({ lang }: { lang: Lang }) {
+  const d = t(lang).home;
+  const stats = statValues.map((value, i) => ({ value, label: d.stats[i] }));
   const featuredProjects = projects.filter((p) => p.featured);
   const half = Math.ceil(allTech.length / 2);
 
@@ -54,11 +51,11 @@ export default function Home() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-lime" />
             </span>
-            {personalInfo.availability}
+            {personalInfo.availability[lang]}
           </div>
 
           <p className="animate-fade-up font-mono text-base text-zinc-400 [animation-delay:80ms]">
-            {'<hola mundo />'} soy
+            {d.hello} {d.iam}
           </p>
           <h1 className="mt-2 animate-fade-up text-6xl font-bold leading-[0.95] tracking-tighter text-white [animation-delay:150ms] md:text-8xl">
             Sarai
@@ -92,30 +89,35 @@ export default function Home() {
 
           <p className="mt-10 h-8 animate-fade-up font-mono text-xl text-cyan [animation-delay:250ms] md:text-2xl">
             <span className="text-zinc-500">&gt; </span>
-            <Typewriter words={roles} />
+            <Typewriter words={d.roles} />
           </p>
 
           <p className="mt-5 max-w-xl animate-fade-up text-lg leading-relaxed text-zinc-400 [animation-delay:350ms]">
-            {personalInfo.tagline} Estudio en <span className="text-white">Tecsup</span> como becaria{' '}
-            <span className="text-white">PRONABEC</span> y convierto ideas en apps reales: móviles,
-            web y backends listos para la nube.
+            {personalInfo.tagline[lang]} {d.intro1} <span className="text-white">Tecsup</span> {d.intro2}{' '}
+            <span className="text-white">PRONABEC</span> {d.intro3}
           </p>
 
           <div className="mt-10 flex animate-fade-up flex-wrap items-center gap-4 [animation-delay:450ms]">
             <Link
-              href="/projects"
+              href={href(lang, '/projects')}
               className="group relative overflow-hidden rounded-2xl bg-linear-to-r from-pink via-violet to-cyan px-8 py-4 font-semibold text-white shadow-[0_15px_50px_-10px_rgba(255,79,216,0.7)] transition hover:scale-[1.04]"
             >
               <span className="absolute inset-y-0 left-0 w-1/3 bg-white/30 blur-md animate-shine" />
               <span className="relative">
-                Ver Proyectos <span className="inline-block transition group-hover:translate-x-1">→</span>
+                {d.seeProjects} <span className="inline-block transition group-hover:translate-x-1">→</span>
               </span>
             </Link>
             <Link
-              href="/contact"
+              href={href(lang, '/contact')}
               className="glass rounded-2xl px-8 py-4 font-semibold text-white transition hover:border-white/30 hover:bg-white/10"
             >
-              Hablemos
+              {d.talk}
+            </Link>
+            <Link
+              href={href(lang, '/cv')}
+              className="group inline-flex items-center gap-2 rounded-2xl px-4 py-4 font-mono text-sm text-zinc-300 transition hover:text-white"
+            >
+              <span className="text-cyan">↓</span> {d.downloadCv}
             </Link>
           </div>
 
@@ -154,7 +156,7 @@ export default function Home() {
             <div className="relative h-full w-full overflow-hidden rounded-full">
               <Image
                 src={personalInfo.avatar}
-                alt={`Foto de ${personalInfo.fullName}`}
+                alt={`${d.photoAlt} ${personalInfo.fullName}`}
                 fill
                 priority
                 className="object-cover transition duration-700 hover:scale-110"
@@ -166,7 +168,7 @@ export default function Home() {
           {/* Tarjeta: ubicación */}
           <div className="glass absolute -right-4 bottom-6 z-10 flex items-center gap-2 rounded-2xl bg-ink-900/70 px-4 py-2.5 shadow-2xl animate-float md:-right-16">
             <PeruFlag />
-            <span className="font-mono text-xs text-zinc-200">{personalInfo.location}</span>
+            <span className="font-mono text-xs text-zinc-200">{personalInfo.location[lang]}</span>
           </div>
 
           {/* Tarjeta: terminal */}
@@ -213,9 +215,9 @@ export default function Home() {
       {/* ================= LO QUE HAGO (BENTO) ================= */}
       <section className="mx-auto max-w-6xl px-6 py-28">
         <Reveal>
-          <p className="font-mono text-sm text-pink">{'// lo que hago'}</p>
+          <p className="font-mono text-sm text-pink">{d.whatTag}</p>
           <h2 className="mt-2 max-w-2xl text-4xl font-bold text-white md:text-5xl">
-            De la idea al <span className="text-gradient">deploy</span>, en cualquier pantalla.
+            {d.whatTitle1} <span className="text-gradient">deploy</span>, {d.whatTitle2}
           </h2>
         </Reveal>
 
@@ -227,10 +229,9 @@ export default function Home() {
               <div className="relative grid items-center gap-8 sm:grid-cols-[1fr_auto]">
                 <div>
                   <span className="text-3xl">📱</span>
-                  <h3 className="mt-4 text-2xl font-bold text-white">Apps Android nativas</h3>
+                  <h3 className="mt-4 text-2xl font-bold text-white">{d.mobileTitle}</h3>
                   <p className="mt-3 text-zinc-400">
-                    Kotlin + Jetpack Compose con arquitectura MVVM, Room para trabajar offline y Retrofit
-                    para consumir APIs.
+                    {d.mobileText}
                   </p>
                   <div className="mt-5 flex flex-wrap gap-2">
                     {['Kotlin', 'Compose', 'Room', 'MVVM'].map((t) => (
@@ -263,8 +264,8 @@ export default function Home() {
               <div className="absolute -bottom-16 -left-16 h-52 w-52 rounded-full bg-cyan/20 blur-[70px]" />
               <div className="relative">
                 <span className="text-3xl">🎨</span>
-                <h3 className="mt-4 text-2xl font-bold text-white">Web moderna</h3>
-                <p className="mt-3 text-zinc-400">React, Next.js y Tailwind con foco en rendimiento y SEO.</p>
+                <h3 className="mt-4 text-2xl font-bold text-white">{d.webTitle}</h3>
+                <p className="mt-3 text-zinc-400">{d.webText}</p>
                 <div className="mt-6 overflow-hidden rounded-xl border border-white/10 bg-ink-950/80">
                   <div className="flex gap-1 border-b border-white/10 px-3 py-2">
                     <span className="h-1.5 w-1.5 rounded-full bg-zinc-600" />
@@ -289,8 +290,8 @@ export default function Home() {
           <Reveal delay={100}>
             <div className="glass group relative h-full overflow-hidden rounded-3xl p-8 transition hover:border-lime/40">
               <span className="text-3xl">⚙️</span>
-              <h3 className="mt-4 text-2xl font-bold text-white">Backends sólidos</h3>
-              <p className="mt-3 text-zinc-400">APIs REST, microservicios y auth con JWT.</p>
+              <h3 className="mt-4 text-2xl font-bold text-white">{d.backTitle}</h3>
+              <p className="mt-3 text-zinc-400">{d.backText}</p>
               <pre className="mt-6 overflow-hidden rounded-xl border border-white/10 bg-ink-950/80 p-4 font-mono text-[11px] leading-relaxed">
                 <span className="text-pink">@GetMapping</span>
                 <span className="text-zinc-400">(&quot;/citas&quot;)</span>
@@ -314,10 +315,9 @@ export default function Home() {
               <div className="absolute -right-10 bottom-0 h-56 w-56 rounded-full bg-violet/25 blur-[80px]" />
               <div className="relative">
                 <span className="text-3xl">🚀</span>
-                <h3 className="mt-4 text-2xl font-bold text-white">Cloud & DevOps</h3>
+                <h3 className="mt-4 text-2xl font-bold text-white">{d.cloudTitle}</h3>
                 <p className="mt-3 max-w-lg text-zinc-400">
-                  Despliegues en AWS, Render y Vercel, contenedores con Docker y pipelines de CI/CD. Hoy
-                  sumando Go y Kubernetes.
+                  {d.cloudText}
                 </p>
                 <div className="mt-8 flex flex-wrap items-center gap-3 font-mono text-xs">
                   {['commit', 'build', 'test', 'deploy'].map((step, i) => (
@@ -329,7 +329,7 @@ export default function Home() {
                       {i < 3 && <span className="text-zinc-600">→</span>}
                     </div>
                   ))}
-                  <span className="ml-2 text-zinc-500">✓ 0 errores</span>
+                  <span className="ml-2 text-zinc-500">{d.noErrors}</span>
                 </div>
               </div>
             </div>
@@ -342,24 +342,27 @@ export default function Home() {
         <Reveal>
           <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <p className="font-mono text-sm text-pink">{'// trabajo seleccionado'}</p>
-              <h2 className="mt-2 text-4xl font-bold text-white md:text-5xl">Proyectos Destacados</h2>
+              <p className="font-mono text-sm text-pink">{d.featuredTag}</p>
+              <h2 className="mt-2 text-4xl font-bold text-white md:text-5xl">{d.featuredTitle}</h2>
             </div>
             <Link
-              href="/projects"
+              href={href(lang, '/projects')}
               className="group inline-flex items-center gap-2 rounded-full border border-white/10 px-5 py-2.5 font-mono text-sm text-zinc-300 transition hover:border-white/30 hover:text-white"
             >
-              ver los {projects.length} proyectos
+              {d.seeAll(projects.length)}
               <span className="transition group-hover:translate-x-1">→</span>
             </Link>
           </div>
         </Reveal>
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {featuredProjects.map((project, i) => (
-            <ProjectCard key={project.slug} project={project} index={i} />
+            <ProjectCard key={project.slug} project={project} index={i} lang={lang} />
           ))}
         </div>
       </section>
+
+      {/* ================= GITHUB EN VIVO ================= */}
+      <GithubStats lang={lang} />
 
       {/* ================= STACK (DOBLE MARQUEE) ================= */}
       <section className="space-y-4 overflow-hidden py-6 [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
@@ -388,22 +391,21 @@ export default function Home() {
             <div className="absolute inset-0 bg-grid opacity-40" />
             <div className="absolute -top-32 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-pink/30 blur-[110px]" />
             <div className="absolute -bottom-32 left-1/4 h-72 w-72 rounded-full bg-cyan/20 blur-[110px]" />
-            <p className="relative font-mono text-sm text-cyan">{'// siguiente paso'}</p>
+            <p className="relative font-mono text-sm text-cyan">{d.ctaTag}</p>
             <h2 className="relative mt-4 text-5xl font-bold tracking-tight text-white md:text-7xl">
-              ¿Construimos algo
+              {d.ctaTitle1}
               <br />
-              <span className="text-gradient">juntos</span>?
+              <span className="text-gradient">{d.ctaTitle2}</span>{d.ctaEnd}
             </h2>
             <p className="relative mx-auto mt-6 max-w-xl text-lg text-zinc-400">
-              Busco prácticas, proyectos freelance y equipos donde aprender y aportar. Escríbeme y te
-              respondo pronto.
+              {d.ctaText}
             </p>
             <div className="relative mt-10 flex flex-wrap justify-center gap-4">
               <Link
-                href="/contact"
+                href={href(lang, '/contact')}
                 className="rounded-2xl bg-white px-8 py-4 font-semibold text-ink-950 transition hover:scale-105 hover:shadow-[0_0_60px_rgba(255,255,255,0.4)]"
               >
-                Contáctame ✦
+                {d.ctaButton}
               </Link>
               <a
                 href={personalInfo.linkedin}
