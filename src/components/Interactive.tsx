@@ -90,6 +90,31 @@ export function LimaClock({ withSeconds = false }: { withSeconds?: boolean }) {
   );
 }
 
+/* ---------------- ¿Despierta o de noche en Lima? ---------------- */
+const limaHourFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Lima', hour: 'numeric', hour12: false });
+const limaHour = () => Number(limaHourFmt.format(new Date())) % 24;
+function subscribeHalfMinute(cb: () => void) {
+  const id = setInterval(cb, 30_000);
+  return () => clearInterval(id);
+}
+
+export function LimaStatus({ awake, asleep }: { awake: string; asleep: string }) {
+  // En el servidor no se sabe la hora del visitante: -1 = todavía sin dato
+  const hour = useSyncExternalStore(subscribeHalfMinute, limaHour, () => -1);
+  if (hour < 0) return <p className="h-5" aria-hidden />;
+
+  const isAwake = hour >= 7 && hour < 23;
+  return (
+    <p className="flex items-center gap-2 text-sm text-muted">
+      <span className="relative flex h-2.5 w-2.5">
+        {isAwake && <span className="absolute inset-0 animate-ping rounded-full bg-emerald-500/60" />}
+        <span className={`relative h-2.5 w-2.5 rounded-full ${isAwake ? 'bg-emerald-500' : 'bg-indigo-400'}`} />
+      </span>
+      {isAwake ? awake : asleep}
+    </p>
+  );
+}
+
 /* ---------------- Contador animado ---------------- */
 export function Counter({ value }: { value: string }) {
   const match = value.match(/^(\d+)(.*)$/);

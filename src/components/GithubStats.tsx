@@ -243,3 +243,48 @@ export default function GithubStats({ lang }: { lang: Lang }) {
     </div>
   );
 }
+
+/** Versión compacta para la tarjeta de Contacto: repos, último push y barra de lenguajes. */
+export function GithubMini({ lang }: { lang: Lang }) {
+  const d = t(lang).github;
+  const [stats, setStats] = useState<Stats | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    loadStats().then(setStats).catch(() => setFailed(true));
+  }, []);
+
+  if (failed) return null;
+  if (!stats) return <span className="mt-6 block h-[4.5rem] animate-pulse rounded-2xl bg-soft" aria-busy="true" />;
+
+  const top = stats.languages.slice(0, 5);
+  const total = top.reduce((s, l) => s + l.count, 0) || 1;
+
+  return (
+    <span className="mt-6 block">
+      <span className="flex items-end justify-between gap-4">
+        <span>
+          <span className="display block text-4xl">{stats.publicRepos}</span>
+          <span className="eyebrow mt-1 block">{d.repos}</span>
+        </span>
+        <span className="text-right">
+          <span className="block text-sm font-medium first-letter:uppercase">{timeAgo(stats.lastPush, lang)}</span>
+          <span className="eyebrow mt-1 block">{d.lastPush}</span>
+        </span>
+      </span>
+      <span className="mt-4 flex h-2 gap-0.5 overflow-hidden rounded-full">
+        {top.map((l) => (
+          <span key={l.name} className="h-full" style={{ width: `${(l.count / total) * 100}%`, background: colorOf(l.name) }} />
+        ))}
+      </span>
+      <span className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1">
+        {top.slice(0, 4).map((l) => (
+          <span key={l.name} className="flex items-center gap-1.5 font-mono text-[11px] text-muted">
+            <span className="h-2 w-2 rounded-full" style={{ background: colorOf(l.name) }} />
+            {l.name}
+          </span>
+        ))}
+      </span>
+    </span>
+  );
+}
