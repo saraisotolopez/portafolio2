@@ -63,6 +63,38 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: 'maestroya',
+    title: 'MaestroYa',
+    badge: { es: 'Producto real · En desarrollo', en: 'Real product · In progress' },
+    description: {
+      es: 'Plataforma que conecta hogares con técnicos verificados (gasfitería, electricidad, pintura y más) en Lima.',
+      en: 'Platform that connects households with verified technicians (plumbing, electrical, painting and more) in Lima.',
+    },
+    longDescription: {
+      es: 'Producto real que construimos en un equipo de cuatro personas. El hogar publica gratis lo que necesita, los técnicos verificados de su zona postulan y acuerdan el presupuesto por chat, y al terminar se califican mutuamente. Tiene una API con las reglas del negocio, un panel de administración que revisa el DNI y el CUL de cada técnico, y una web informativa pensada para buscadores. El piloto es en Santa Anita y Ate (Lima), y la app móvil en Flutter viene en camino.',
+      en: 'A real product we are building as a team of four. Households post what they need for free, verified technicians in their area apply and agree on a quote by chat, and when the job is done they rate each other. It has an API with the business rules, an admin panel that checks each technician’s national ID and criminal record certificate, and a search-friendly informational website. The pilot runs in Santa Anita and Ate (Lima), and the Flutter mobile app is on the way.',
+    },
+    category: 'Full Stack',
+    image: '/projects/maestroya.jpg',
+    technologies: ['React', 'Vite', 'Node.js', 'Express', 'PostgreSQL', 'Docker', 'SEO'],
+    highlights: {
+      es: [
+        'API con las reglas del negocio y pruebas automáticas',
+        'Panel de administración con verificación de DNI y CUL',
+        'Web informativa con SEO y modo claro y oscuro',
+        'Próximamente: app móvil en Flutter para hogares y técnicos',
+      ],
+      en: [
+        'API with the business rules and automated tests',
+        'Admin panel with ID and record-certificate verification',
+        'Informational website with SEO and light and dark mode',
+        'Coming soon: Flutter mobile app for households and technicians',
+      ],
+    },
+    accent: ['#7c5cff', '#f472b6'],
+    featured: true,
+  },
+  {
     slug: 'mundial-predictor',
     title: 'Mundial Predictor',
     description: {
@@ -407,4 +439,4 @@ export const timeline: TimelineItem[] = [
 ];
 
 /** Proyectos que aparecen en el CV, en este orden. */
-export const cvProjectSlugs = ['mundial-predictor', 'technova-ai', 'securedocs', 'express-auth-api', 'gymtracker-pro'];
+export const cvProjectSlugs = ['maestroya', 'mundial-predictor', 'technova-ai', 'securedocs', 'express-auth-api', 'gymtracker-pro'];
