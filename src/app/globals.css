@@ -15,7 +15,9 @@
   --accent-soft: #fde2d6;
 }
 
-.dark {
+/* .always-dark: zona que usa la paleta nocturna en los dos modos (el pie de página) */
+.dark,
+.always-dark {
   --bg: #0f0e0c;
   --surface: #171614;
   --soft: #22201c;

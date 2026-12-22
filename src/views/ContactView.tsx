@@ -32,10 +32,10 @@ export default function ContactView({ lang }: { lang: Lang }) {
           href={personalInfo.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          className="group relative flex min-h-80 flex-col justify-between overflow-hidden rounded-[2rem] bg-ink p-8 text-bg md:p-10"
+          className="group relative flex min-h-80 flex-col justify-between overflow-hidden always-dark rounded-[2rem] border border-line bg-surface p-8 text-ink md:p-10"
         >
           <span className="flex items-start justify-between gap-6">
-            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-bg/10">
+            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-ink/10">
               <LinkedinIcon className="h-6 w-6" />
             </span>
             <Magnetic strength={0.35}>
@@ -46,8 +46,8 @@ export default function ContactView({ lang }: { lang: Lang }) {
           </span>
           <span className="mt-16 block">
             <span className="display block text-[clamp(2.2rem,4.5vw,3.75rem)]">{d.linkedinCta}</span>
-            <span className="mt-4 block max-w-md text-bg/70">{d.linkedinText}</span>
-            <span className="mt-6 block font-mono text-xs text-bg/50">{personalInfo.fullName}</span>
+            <span className="mt-4 block max-w-md text-ink/70">{d.linkedinText}</span>
+            <span className="mt-6 block font-mono text-xs text-ink/50">{personalInfo.fullName}</span>
           </span>
         </a>
 

@@ -15,14 +15,14 @@ export default function Footer({ lang }: { lang: Lang }) {
   ];
 
   return (
-    <footer className="mt-32 bg-ink text-bg print:hidden">
+    <footer className="always-dark mt-32 border-t border-line bg-surface text-ink print:hidden">
       <div className="container-page pb-10 pt-20 md:pt-28">
-        <p className="eyebrow !text-bg/60">{d.eyebrow}</p>
+        <p className="eyebrow !text-ink/60">{d.eyebrow}</p>
         <h2 className="display mt-5 text-[clamp(2.8rem,8vw,7.5rem)]">
           {d.title} <span className="serif-accent text-accent">{d.titleB}</span>
         </h2>
 
-        <div className="mt-12 border-y border-bg/15 py-8">
+        <div className="mt-12 border-y border-ink/15 py-8">
           <a
             href={personalInfo.linkedin}
             target="_blank"
@@ -39,7 +39,7 @@ export default function Footer({ lang }: { lang: Lang }) {
 
         <div className="mt-10 grid gap-10 md:grid-cols-3">
           <div>
-            <p className="eyebrow !text-bg/50">Menu</p>
+            <p className="eyebrow !text-ink/50">Menu</p>
             <ul className="mt-4 space-y-2">
               {[
                 ['/', nav.home],
@@ -49,7 +49,7 @@ export default function Footer({ lang }: { lang: Lang }) {
                 ['/contact', nav.contact],
               ].map(([path, label]) => (
                 <li key={path}>
-                  <Link href={href(lang, path)} className="link-underline text-bg/80 hover:text-bg">
+                  <Link href={href(lang, path)} className="link-underline text-ink/80 hover:text-ink">
                     {label}
                   </Link>
                 </li>
@@ -57,7 +57,7 @@ export default function Footer({ lang }: { lang: Lang }) {
             </ul>
           </div>
           <div>
-            <p className="eyebrow !text-bg/50">Social</p>
+            <p className="eyebrow !text-ink/50">Social</p>
             <div className="mt-4 flex gap-3">
               {socials.map((s) => (
                 <Magnetic key={s.label} strength={0.4}>
@@ -66,7 +66,7 @@ export default function Footer({ lang }: { lang: Lang }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.label}
-                    className="flex items-center gap-2 rounded-full border border-bg/20 px-4 py-2.5 text-sm transition hover:border-bg hover:bg-bg hover:text-ink"
+                    className="flex items-center gap-2 rounded-full border border-ink/20 px-4 py-2.5 text-sm transition hover:border-ink hover:bg-ink hover:text-bg"
                   >
                     {s.icon} {s.label}
                   </a>
@@ -75,20 +75,20 @@ export default function Footer({ lang }: { lang: Lang }) {
             </div>
           </div>
           <div className="md:text-right">
-            <p className="eyebrow !text-bg/50">{d.localTime}</p>
+            <p className="eyebrow !text-ink/50">{d.localTime}</p>
             <p className="display mt-3 text-5xl">
               <LimaClock />
             </p>
-            <p className="mt-1 font-mono text-xs text-bg/50">GMT−5 · {personalInfo.location[lang]}</p>
+            <p className="mt-1 font-mono text-xs text-ink/50">GMT−5 · {personalInfo.location[lang]}</p>
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-3 text-sm text-bg/50 md:flex-row md:items-center md:justify-between">
+        <div className="mt-16 flex flex-col gap-3 text-sm text-ink/50 md:flex-row md:items-center md:justify-between">
           <p>
             © {new Date().getFullYear()} {personalInfo.fullName}. {d.rights}
           </p>
           <p>{d.made}</p>
-          <a href="#top" className="group inline-flex items-center gap-2 text-bg/80 hover:text-bg">
+          <a href="#top" className="group inline-flex items-center gap-2 text-ink/80 hover:text-ink">
             {d.backTop}
             <span className="transition group-hover:-translate-y-1">↑</span>
           </a>
