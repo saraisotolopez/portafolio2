@@ -54,63 +54,69 @@ export default function ContactView({ lang }: { lang: Lang }) {
         {/* LinkedIn: el canal principal */}
         <SpotlightLink
           href={personalInfo.linkedin}
-          className="group relative isolate flex min-h-[30rem] flex-col justify-between gap-10 overflow-hidden rounded-[2rem] bg-[linear-gradient(160deg,#f45d2e_0%,#dc4114_55%,#b9300b_100%)] p-7 text-white shadow-[0_30px_80px_-30px_rgba(220,65,20,0.6)] md:p-10 lg:col-span-7 lg:row-span-2"
+          className="group relative isolate flex min-h-[30rem] flex-col justify-between gap-10 overflow-hidden rounded-[2rem] bg-[linear-gradient(155deg,#0b1d36_0%,#0c3566_48%,#0a66c2_100%)] p-7 text-white shadow-[0_30px_80px_-30px_rgba(10,102,194,0.55)] md:p-10 lg:col-span-7 lg:row-span-2"
         >
-          {/* Anillos decorativos */}
-          <svg
+          {/* Cuadrícula de puntos que se desvanece y halo azul */}
+          <span
             aria-hidden
-            viewBox="0 0 200 200"
-            className="pointer-events-none absolute -bottom-28 -right-28 -z-10 h-[26rem] w-[26rem] animate-spin-slow text-white/20 md:h-[32rem] md:w-[32rem]"
-            fill="none"
-            stroke="currentColor"
-          >
-            <circle cx="100" cy="100" r="98" strokeDasharray="2 6" />
-            <circle cx="100" cy="100" r="74" />
-            <circle cx="100" cy="100" r="50" strokeDasharray="1 4" />
-            <circle cx="100" cy="100" r="26" />
-          </svg>
+            className="pointer-events-none absolute inset-0 -z-10 opacity-50 [background-image:radial-gradient(rgba(255,255,255,0.32)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_top_right,black_0%,transparent_70%)]"
+          />
+          <span aria-hidden className="pointer-events-none absolute -right-24 -top-24 -z-10 h-96 w-96 rounded-full bg-[#4c9dff]/30 blur-3xl" />
+          <span aria-hidden className="pointer-events-none absolute -bottom-32 -left-20 -z-10 h-80 w-80 rounded-full bg-[#0a66c2]/40 blur-3xl" />
 
           {/* Arriba: etiqueta + flecha */}
           <span className="flex items-start justify-between gap-6">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] backdrop-blur">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] backdrop-blur">
               <LinkedinIcon className="h-3.5 w-3.5" />
               {d.mainChannel}
             </span>
             <Magnetic strength={0.35}>
-              <span className="grid h-16 w-16 place-items-center rounded-full bg-white text-[#dc4114] shadow-lg transition duration-500 group-hover:rotate-45 group-hover:scale-110">
+              <span className="grid h-16 w-16 place-items-center rounded-full bg-white text-[#0a66c2] shadow-lg transition duration-500 group-hover:rotate-45 group-hover:scale-110">
                 <ArrowIcon className="h-6 w-6" />
               </span>
             </Magnetic>
           </span>
 
-          {/* Mini perfil */}
-          <span className="flex max-w-xl items-center gap-4 rounded-2xl border border-white/20 bg-white/10 p-3.5 pr-4 backdrop-blur-md transition duration-500 group-hover:-translate-y-1 group-hover:bg-white/15">
-            <span className="relative shrink-0">
-              <Image
-                src={personalInfo.avatar}
-                alt={personalInfo.name}
-                width={56}
-                height={56}
-                className="h-14 w-14 rounded-full object-cover object-top ring-2 ring-white/70"
-              />
-              <span className="absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full bg-emerald-400 ring-2 ring-[#dc4114]" />
+          {/* Tarjeta de perfil al estilo LinkedIn */}
+          <span className="block w-full max-w-sm -rotate-2 overflow-hidden rounded-2xl bg-white text-[#191919] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.7)] transition duration-500 group-hover:-translate-y-1.5 group-hover:rotate-0">
+            <span className="relative block h-16 overflow-hidden bg-[linear-gradient(120deg,#0a66c2,#4c9dff)]">
+              <span aria-hidden className="absolute inset-0 opacity-30 [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:12px_12px]" />
             </span>
-            <span className="min-w-0 grow">
-              <span className="block truncate font-semibold">{personalInfo.name}</span>
-              <span className="block truncate text-sm text-white/80">
-                {personalInfo.title[lang]} · {personalInfo.location[lang]}
+            <span className="block px-5 pb-5">
+              <span className="relative -mt-9 block w-fit">
+                <Image
+                  src="/avatar.jpg"
+                  alt={personalInfo.name}
+                  width={72}
+                  height={72}
+                  className="h-[4.5rem] w-[4.5rem] rounded-full border-4 border-white object-cover object-top"
+                />
+                <span className="absolute bottom-1 right-1 h-4 w-4 rounded-full border-2 border-white bg-emerald-500" />
               </span>
-            </span>
-            <span className="hidden shrink-0 items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-[#c2380f] sm:inline-flex">
-              <span className="text-base leading-none">+</span> {d.connect}
+              <span className="mt-2 flex items-center gap-1.5 text-lg font-semibold leading-tight">
+                {personalInfo.name}
+                <LinkedinIcon className="h-4 w-4 text-[#0a66c2]" />
+              </span>
+              <span className="mt-0.5 block text-sm text-[#404040]">{personalInfo.title[lang]}</span>
+              <span className="mt-1 block text-xs text-[#666]">
+                {personalInfo.location[lang]} · <span className="font-medium text-emerald-700">{d.availableShort}</span>
+              </span>
+              <span className="mt-4 flex flex-wrap gap-2">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#0a66c2] px-4 py-1.5 text-sm font-semibold text-white transition group-hover:bg-[#004182]">
+                  <span className="text-base leading-none">+</span> {d.connect}
+                </span>
+                <span className="inline-flex items-center rounded-full border border-[#0a66c2] px-4 py-1.5 text-sm font-semibold text-[#0a66c2]">
+                  {d.message}
+                </span>
+              </span>
             </span>
           </span>
 
           {/* Abajo: llamada principal */}
           <span className="block">
             <span className="display block text-[clamp(2.4rem,5vw,4.25rem)]">{d.linkedinCta}</span>
-            <span className="mt-4 block max-w-md leading-relaxed text-white/85">{d.linkedinText}</span>
-            <span className="mt-6 inline-flex items-center gap-2 rounded-full bg-black/15 px-3.5 py-1.5 text-sm">
+            <span className="mt-4 block max-w-md leading-relaxed text-white/80">{d.linkedinText}</span>
+            <span className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-sm">
               <ClockIcon />
               {d.reply}
             </span>
