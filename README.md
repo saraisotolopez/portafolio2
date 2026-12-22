@@ -12,7 +12,7 @@ _Construyo cosas que funcionan, de Android a la nube._
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38BDF8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![Vercel](https://img.shields.io/badge/Deploy-Vercel-000?logo=vercel)](https://vercel.com)
 
-[🌐 Ver sitio](https://saraisoto.vercel.app) · [💼 LinkedIn](https://www.linkedin.com/in/sarai-sthefanie-soto-lopez-219b68429)
+[🌐 Ver sitio](https://sarai-soto.vercel.app) · [💼 LinkedIn](https://www.linkedin.com/in/sarai-sthefanie-soto-lopez-219b68429)
 
 </div>
 

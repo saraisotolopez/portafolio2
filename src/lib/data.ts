@@ -18,7 +18,7 @@ export const personalInfo = {
   location: { es: 'Lima, Perú', en: 'Lima, Peru' } as L,
   github: `https://github.com/${githubUser}`,
   linkedin: 'https://www.linkedin.com/in/sarai-sthefanie-soto-lopez-219b68429',
-  siteUrl: 'https://saraisoto.vercel.app',
+  siteUrl: 'https://sarai-soto.vercel.app',
   avatar: '/foto.jpg',
   availability: {
     es: 'Disponible para prácticas y proyectos freelance',
