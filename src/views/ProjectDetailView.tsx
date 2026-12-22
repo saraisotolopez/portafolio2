@@ -91,13 +91,13 @@ export default function ProjectDetailView({ lang, slug }: { lang: Lang; slug: st
         </div>
       </dl>
 
-      <div className="group relative mt-12 aspect-[16/9] animate-fade-up overflow-hidden rounded-[2.25rem] bg-soft [animation-delay:150ms]">
+      <div className="group relative mt-12 aspect-[16/10] animate-fade-up overflow-hidden rounded-[2.25rem] bg-soft [animation-delay:150ms]">
         <Image
           src={project.image}
           alt={project.title}
           fill
           priority
-          className="object-cover transition duration-[1.5s] ease-out group-hover:scale-[1.04]"
+          className="object-cover object-top transition duration-[1.5s] ease-out group-hover:scale-[1.04]"
           sizes="(max-width: 1280px) 100vw, 1216px"
         />
       </div>
@@ -127,13 +127,13 @@ export default function ProjectDetailView({ lang, slug }: { lang: Lang; slug: st
           <p className="display text-[clamp(2.5rem,7vw,6rem)] transition duration-500 group-hover:translate-x-3 group-hover:text-accent">
             {next.title}
           </p>
-          <span className="relative hidden h-28 w-40 shrink-0 overflow-hidden rounded-2xl md:block">
+          <span className="relative hidden h-25 w-40 shrink-0 overflow-hidden rounded-2xl md:block">
             <Image
               src={next.image}
               alt=""
               fill
               sizes="160px"
-              className="object-cover transition duration-700 group-hover:scale-110"
+              className="object-cover object-top transition duration-700 group-hover:scale-110"
             />
           </span>
           <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-ink text-bg transition duration-500 group-hover:rotate-45 group-hover:bg-accent group-hover:text-white">

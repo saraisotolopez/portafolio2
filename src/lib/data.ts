@@ -42,7 +42,7 @@ export const projects: Project[] = [
       en: 'My final thesis project at Tecsup, built for a real client: SINGRIS, a company focused on apartment remodeling, interior design and 3D renders. It replaces WhatsApp follow-ups and bank-transfer payments with an institutional website, an admin panel, client profiles and an AI chatbot. It is live at singris.com and deployed on AWS with Docker.',
     },
     category: 'Full Stack',
-    image: 'https://images.unsplash.com/photo-1618221639244-c1a8502c0eb9?q=80&w=1200&auto=format&fit=crop',
+    image: '/projects/singris-digital.jpg',
     technologies: ['React', 'Vite', 'Node.js', 'Express', 'PostgreSQL', 'Docker', 'AWS Lightsail', 'Groq AI'],
     highlights: {
       es: [
@@ -74,7 +74,7 @@ export const projects: Project[] = [
       en: 'A World Cup prediction game to play with friends: scoring system, invite-only rooms and leaderboard. Deployed with Docker, horizontal scaling and load balancing, and validated with stress tests for the Cloud Solutions Development course.',
     },
     category: 'Cloud',
-    image: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?q=80&w=1200&auto=format&fit=crop',
+    image: '/projects/mundial-predictor.jpg',
     technologies: ['Docker', 'Nginx', 'Load Balancing', 'AWS', 'Stress testing'],
     highlights: {
       es: [
@@ -104,7 +104,7 @@ export const projects: Project[] = [
       en: 'Native Android app to log routines, exercises and gym progress. Everything is stored locally with Room so it works offline, and it follows an MVVM architecture to keep the code clean and testable.',
     },
     category: 'Mobile',
-    image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200&auto=format&fit=crop',
+    image: '/projects/gymtracker-pro.jpg',
     technologies: ['Kotlin', 'Jetpack Compose', 'Room', 'MVVM'],
     highlights: {
       es: [
@@ -134,7 +134,7 @@ export const projects: Project[] = [
       en: 'A cross-platform e-commerce platform built as a team. It combines a React frontend with a Spring Boot backend, with layered responsibilities and a REST API powering the store, the catalog and order management.',
     },
     category: 'Full Stack',
-    image: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=1200&auto=format&fit=crop',
+    image: '/projects/technova-ai.jpg',
     technologies: ['React', 'Spring Boot', 'Java', 'REST API', 'MySQL'],
     highlights: {
       es: [
@@ -164,7 +164,7 @@ export const projects: Project[] = [
       en: 'A medical appointment booking system split into independent Spring Boot microservices. It applies resilience patterns such as Circuit Breaker, retries and fallbacks so the system keeps responding even when a service fails.',
     },
     category: 'Backend',
-    image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1200&auto=format&fit=crop',
+    image: '/projects/citas-medicas-ms.jpg',
     technologies: ['Spring Boot', 'Microservices', 'Resilience4j', 'Java', 'Docker'],
     highlights: {
       es: [
@@ -193,7 +193,7 @@ export const projects: Project[] = [
       en: 'A document management web app for a fictional company (TechCorp S.A.) from the Cloud Security course. It combines role-based access control (RBAC) with attribute-based rules (ABAC), so who can view or edit a document depends on their role, department and document type.',
     },
     category: 'Backend',
-    image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop',
+    image: '/projects/securedocs.jpg',
     technologies: ['RBAC', 'ABAC', 'JWT', 'Cloud Security'],
     highlights: {
       es: [
@@ -223,7 +223,7 @@ export const projects: Project[] = [
       en: 'A REST API with Express and MongoDB Atlas implementing sign-up, login and JWT-protected routes. Deployed on Render, with a GitHub Actions CI/CD pipeline that automatically redeploys on every push through a deploy hook.',
     },
     category: 'Backend',
-    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1200&auto=format&fit=crop',
+    image: '/projects/express-auth-api.jpg',
     technologies: ['Node.js', 'Express', 'MongoDB Atlas', 'JWT', 'Render', 'GitHub Actions'],
     highlights: {
       es: [
@@ -253,7 +253,7 @@ export const projects: Project[] = [
       en: 'A library system built with Next.js App Router API Routes and Prisma as the ORM on top of PostgreSQL (Neon). It includes CRUD for authors and books, paginated search, per-author statistics and deployment on Vercel.',
     },
     category: 'Full Stack',
-    image: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=1200&auto=format&fit=crop',
+    image: '/projects/biblioteca-nextjs.jpg',
     technologies: ['Next.js', 'Prisma', 'PostgreSQL', 'Neon', 'Vercel'],
     highlights: {
       es: ['API Routes con App Router', 'Búsqueda con paginación y estadísticas', 'Base de datos serverless en Neon'],
@@ -276,7 +276,7 @@ export const projects: Project[] = [
       en: 'A movie app built against the clock on top of the TMDB API. It uses TanStack Query for data fetching and caching, Zustand for global state and shadcn/ui for a clean, accessible interface.',
     },
     category: 'Frontend',
-    image: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1200&auto=format&fit=crop',
+    image: '/projects/cinespoilers.jpg',
     technologies: ['React', 'TypeScript', 'Vite', 'TanStack Query', 'Zustand', 'shadcn/ui'],
     highlights: {
       es: ['Consumo de la API de TMDB', 'Caché y fetching con TanStack Query', 'Estado global ligero con Zustand'],
@@ -298,7 +298,7 @@ export const projects: Project[] = [
       en: 'An app to explore countries around the world using the REST Countries API. You can search, see each country’s details and save favorites in localStorage. Navigation with React Router and deployment on Vercel.',
     },
     category: 'Frontend',
-    image: 'https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=1200&auto=format&fit=crop',
+    image: '/projects/world-explorer.jpg',
     technologies: ['React', 'React Router', 'REST Countries API', 'Vercel'],
     highlights: {
       es: ['Búsqueda y detalle de países', 'Favoritos persistentes en localStorage', 'Desplegado en Vercel'],
@@ -320,7 +320,7 @@ export const projects: Project[] = [
       en: 'A team project that consumes the Dragon Ball API to list characters, planets and transformations. Built with React and TypeScript, using a collaborative GitHub workflow with branches and pull requests.',
     },
     category: 'Frontend',
-    image: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?q=80&w=1200&auto=format&fit=crop',
+    image: '/projects/dragonball-api.jpg',
     technologies: ['React', 'TypeScript', 'Git', 'Pull Requests'],
     highlights: {
       es: ['Consumo de API pública con tipado estricto', 'Componentes reutilizables', 'Flujo con ramas y pull requests'],

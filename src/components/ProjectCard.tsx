@@ -18,13 +18,13 @@ export default function ProjectCard({ project, index = 0, lang }: ProjectCardPro
       style={{ animationDelay: `${index * 60}ms` }}
     >
       <article>
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-soft">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-[1.75rem] bg-soft">
           <Image
             src={project.image}
             alt={project.title}
             fill
             loading="lazy"
-            className="object-cover transition duration-700 ease-out group-hover:scale-[1.06]"
+            className="object-cover object-top transition duration-700 ease-out group-hover:scale-[1.06]"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
           <div className="absolute inset-0 bg-ink/0 transition duration-500 group-hover:bg-ink/15" />

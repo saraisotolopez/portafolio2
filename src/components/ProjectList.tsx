@@ -59,7 +59,7 @@ export default function ProjectList({ items, lang }: { items: Project[]; lang: L
         className="pointer-events-none absolute left-0 top-0 z-10 hidden transition-transform duration-200 ease-out lg:block"
       >
         <div
-          className={`relative ml-10 -mt-28 h-56 w-72 overflow-hidden rounded-2xl shadow-[0_30px_80px_-20px_rgba(0,0,0,0.45)] transition duration-300 ${
+          className={`relative ml-10 -mt-24 h-50 w-80 overflow-hidden rounded-2xl shadow-[0_30px_80px_-20px_rgba(0,0,0,0.45)] transition duration-300 ${
             hovered === null ? 'scale-75 opacity-0' : 'scale-100 opacity-100'
           }`}
         >
@@ -69,8 +69,8 @@ export default function ProjectList({ items, lang }: { items: Project[]; lang: L
               src={p.image}
               alt=""
               fill
-              sizes="288px"
-              className={`object-cover transition-opacity duration-300 ${hovered === i ? 'opacity-100' : 'opacity-0'}`}
+              sizes="320px"
+              className={`object-cover object-top transition-opacity duration-300 ${hovered === i ? 'opacity-100' : 'opacity-0'}`}
             />
           ))}
         </div>
